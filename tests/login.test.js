@@ -1,0 +1,41 @@
+import http from 'k6/http';
+import { sleep, check } from 'k6';
+
+export const options = {
+  // Define the number of iterations for the test
+    iterations: 50,
+    thresholds: {
+        // Ajustei os thresholds para valores mais realistas em milissegundos.
+        // p(90)<50 significa que 90% das requisições devem ficar abaixo de 50ms.
+        // max<100 permite um pico de resposta até 100ms.
+        http_req_duration: ['p(90)<50', 'max<100'],
+        http_req_failed: ['rate<0.01'],
+    }
+};
+
+// The default exported function is gonna be picked up by k6 as the entry point for the test script. It will be executed repeatedly in "iterations" for the whole duration of the test.
+export default function () {
+    // Define the URL for the login endpoint
+  const url = 'http://localhost:3000/login';
+  const payload = JSON.stringify({
+    username: 'julio.lima',
+    senha: '123456',
+  });
+
+  const params = {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+
+  //const resposta = 
+  const res = http.post(url, payload, params);
+
+  check(res, {
+    'Validar que o status é 200': (r) => r.status === 200,
+    'Validar que o token é string': (r) => typeof(r.json().token) == 'string',
+  });
+
+  sleep(1);
+  //console.log(resposta)
+}
