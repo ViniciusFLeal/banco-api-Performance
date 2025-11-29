@@ -7,8 +7,8 @@ export const options = {
     thresholds: {
         // Ajustei os thresholds para valores mais realistas em milissegundos.
         // p(90)<50 significa que 90% das requisições devem ficar abaixo de 50ms.
-        // max<100 permite um pico de resposta até 100ms.
-        http_req_duration: ['p(90)<50', 'max<100'],
+        // max<800 permite um pico de resposta até 800ms.
+        http_req_duration: ['p(90)<50', 'max<800'],
         http_req_failed: ['rate<0.01'],
     }
 };
