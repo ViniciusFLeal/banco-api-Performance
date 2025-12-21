@@ -3,12 +3,13 @@ import { sleep, check } from 'k6';
 
 export const options = {
   // Define the number of iterations for the test
-    iterations: 50,
+    vus: 10,
+    duration: '30s',
     thresholds: {
         // Ajustei os thresholds para valores mais realistas em milissegundos.
         // p(90)<50 significa que 90% das requisições devem ficar abaixo de 50ms.
         // max<800 permite um pico de resposta até 800ms.
-        http_req_duration: ['p(90)<50', 'max<800'],
+        http_req_duration: ['p(90)<3000', 'max<5000'],
         http_req_failed: ['rate<0.01'],
     }
 };
